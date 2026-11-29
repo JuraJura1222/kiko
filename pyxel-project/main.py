@@ -31,7 +31,7 @@ class App:
             self.attack_power = power_levels[stage]    
     def update(self):
         if not self.started:
-            if pyxel.btnp(pyxel.KEY_RETURN) or pyxel.btnp(pyxel.KEY_SPACE):
+            if pyxel.btnp(pyxel.KEY_RETURN) or pyxel.btnp(pyxel.KEY_SPACE) or pyxel.btn(pyxel.GAMEPAD1_BUTTON_A):
                 self.started = True
                 pyxel.playm(1, loop=True)  # 音楽0番をループ再生
             return
@@ -60,18 +60,18 @@ class App:
                 self.y = 60
             return
         # 移動処理
-        if pyxel.btn(pyxel.KEY_RIGHT):
+        if pyxel.btn(pyxel.KEY_RIGHT) or pyxel.btn(pyxel.GAMEPAD1_BUTTON_DPAD_RIGHT):
             self.x += 2
             self.direction = 1
             self.frame = (pyxel.frame_count // 6) % 2  # フレームを切り替え
-        elif pyxel.btn(pyxel.KEY_LEFT):
+        elif pyxel.btn(pyxel.KEY_LEFT) or pyxel.btn(pyxel.GAMEPAD1_BUTTON_DPAD_LEFT):
             self.x -= 2
             self.direction = -1
             self.frame = (pyxel.frame_count // 6) % 2
-        elif pyxel.btn(pyxel.KEY_UP):
+        elif pyxel.btn(pyxel.KEY_UP) or pyxel.btn(pyxel.GAMEPAD1_BUTTON_DPAD_UP):
             self.y -= 2
             self.frame = (pyxel.frame_count // 6) % 2
-        elif pyxel.btn(pyxel.KEY_DOWN):
+        elif pyxel.btn(pyxel.KEY_DOWN) or pyxel.btn(pyxel.GAMEPAD1_BUTTON_DPAD_DOWN):
             self.y += 2
             self.frame = (pyxel.frame_count // 6) % 2
         else:
