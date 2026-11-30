@@ -96,7 +96,7 @@ class App:
             self.next_enemy_id += 1
             self.enemies.append(enemy)
             
-        if pyxel.btnp(pyxel.KEY_SPACE or pyxel.GAMEPAD1_BUTTON_A) and self.attack_timer == 0:
+        if pyxel.btnp(pyxel.KEY_SPACE) or pyxel.btn(pyxel.GAMEPAD1_BUTTON_A) and self.attack_timer == 0:
             self.attack_timer = 12
             self.attack_frame = 0
             self.hit_enemy_ids = []  # 新しい攻撃が始まったのでヒット履歴をクリア
